@@ -435,17 +435,6 @@
     ]
   },
   {
-    "id": "hide-env",
-    "title": "Author-controlled environment hiding",
-    "group": "Options",
-    "path": "probes/hide-env/main",
-    "probe": true,
-    "expected": "Check whether the example body is hidden and replacement appears in HTML and PDF; compare actual behavior rather than assume the two modes match.",
-    "markers": [
-      "Visible surrounding content"
-    ]
-  },
-  {
     "id": "choice-values",
     "title": "Choice IDs and values",
     "group": "Responses",

@@ -52,7 +52,6 @@ Use private forwarded ports. Test incorrect before correct answers, keyboard-onl
 | custom-env | Author-created problem environment (probe) | PASS | Not run | Not run | Not run |  |
 | layout-controls | Leash, suppression and custom counter | PASS | Not run | Not run | Not run |  |
 | print-answer-formats | Custom print answer formatting | PASS | Not run | Not run | Not run |  |
-| hide-env | Author-controlled environment hiding (probe) | PASS | Not run | Not run | Not run |  |
 | choice-values | Choice IDs and values (probe) | PASS | Not run | Not run | Not run |  |
 | widget-script | Author-supplied JavaScript widget (probe) | PASS | Not run | Not run | Not run |  |
 | xourse-options | Xourse practice, graded wrappers and options (probe) | PASS | Not run | Not run | Not run |  |
@@ -68,3 +67,7 @@ This initial suite is based on source comparisons, not a complete audit of all c
 ## Batch verification (2026-12-03)
 
 After the display-math fix, the maintainer confirmed that the previous display answers now render. Before proposing the next individual upstream PRs, test the batch of changes to scoped image copying, default embed titles, the page progress accessible label, and TeX diagnostics. Use `node --test .local-components/answer/test/postprocess.test.js .local-components/tex4npm/src/xourse.test.js .local-components/tex4npm/src/compile.test.js .local-components/chrome/test/postprocess.test.js` and `npm run test:features -- --all`, followed by `npm run build` for scoped activity images. The matrix now checks exact answer counts in the two answer fixtures and title markers in embed probes. A nonzero TeX pass can legitimately produce usable output; these are flagged for review rather than silently accepted. The new fallback titles identify embed type, not the specific author-selected resource; full accessibility still needs evaluation. Do not interpret `REVIEW` as a new regression without comparing the underlying diagnostics, since earlier builds hid many TeX errors.
+
+## Retired legacy probe (2026-12-03)
+
+Removed `hide-env` from active tests alongside removal of the unfinished `\hideEnv` macro in components. Historical Ximera examples document the command as broken and comment out its tests. The prior 41-fixture baseline remains historical; the current suite has 40 fixtures (25 standard, 15 probes). `\clearEnv`, `suppress` and problem numbering are unaffected. Do not count retiring a fixture as a successful compilation fix.

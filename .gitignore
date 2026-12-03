@@ -1,5 +1,7 @@
-# npm and build output
+# npm, local checkout and build output
 node_modules/
+.local-components/
+.dev-logs/
 dist/
 .tex4npm/
 
@@ -24,8 +26,6 @@ dist/
 *.xmjax
 *.xmcss
 *.synctex.gz
-.DS_Store
 *.xbb
-
-# latexmk
 *.fdb_latexmk
+.DS_Store

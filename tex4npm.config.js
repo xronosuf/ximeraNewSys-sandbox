@@ -1,4 +1,5 @@
 export default {
-  root: 'src',
+  root: 'src-dev',
   outDir: 'dist',
+  workers: 1,
 };

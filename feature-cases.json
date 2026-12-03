@@ -105,7 +105,7 @@
     "probe": false,
     "expected": "Try an incorrect selection and submit; then select 4 and 2x. Verify one selection per group, feedback, completion, keyboard operation and state after reset.",
     "markers": [
-      "multipleChoice"
+      "class=\"multiple-choice\""
     ]
   },
   {
@@ -116,7 +116,7 @@
     "probe": false,
     "expected": "One correct selection alone must not earn credit; adding an incorrect selection must not earn credit. Select exactly 2 and 4 and submit. Check deselection and keyboard access.",
     "markers": [
-      "selectAll"
+      "class=\"select-all\""
     ]
   },
   {
@@ -127,7 +127,7 @@
     "probe": false,
     "expected": "Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only.",
     "markers": [
-      "wordChoice"
+      "class=\"word-choice\""
     ]
   },
   {
@@ -138,7 +138,7 @@
     "probe": false,
     "expected": "Check that a usable text area is available, typing works, submission/completion behavior is appropriate and reset clears the response. Record actual behavior; do not assume mathematical validation.",
     "markers": [
-      "freeResponse"
+      "class=\"free-response\""
     ]
   },
   {

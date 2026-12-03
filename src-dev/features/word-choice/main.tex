@@ -8,11 +8,15 @@ Regression fixture word-choice. Candidate for standard author-facing functionali
 \end{abstract}
 \maketitle
 \section*{Test instructions}
-Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only.
+Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only. For the mathematical dropdown, select an incorrect expression, then the correct expression. Verify mathematical typesetting in the dropdown and selected value, including after reloading. Test keyboard focus and correctness announcements.
 \section*{Test content}
 \begin{problem}
 The number 3 is \wordChoice{\choice{even}\choice[correct]{odd}}.
 The number 4 is \wordChoice{\choice[correct]{even}\choice{odd}}.
+\end{problem}
+
+\begin{problem}
+The derivative of $x^2$ is \wordChoice{\choice{$x^2$}\choice[correct]{$2x$}\choice{$\frac{x}{2}$}}.
 \end{problem}
 
 \end{document}

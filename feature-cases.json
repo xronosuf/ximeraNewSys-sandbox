@@ -131,7 +131,7 @@
     "group": "Responses",
     "path": "features/word-choice/main",
     "probe": false,
-    "expected": "Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only.",
+    "expected": "Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only. For the mathematical dropdown, select an incorrect expression, then the correct expression. Verify mathematical typesetting in the dropdown and selected value, including after reloading. Test keyboard focus and correctness announcements.",
     "markers": [
       "class=\"word-choice\""
     ]

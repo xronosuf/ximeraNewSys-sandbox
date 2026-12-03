@@ -49,7 +49,7 @@
     "@ximera/xkcd": "*"
   },
   "overrides": {
-    "@modulus-learning/agent": "0.9.1",
+    "@modulus-learning/agent": "0.13.1",
     "math-expressions": "2.0.0-alpha96"
   }
 }

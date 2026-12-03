@@ -15,47 +15,51 @@ Use private forwarded ports. Test incorrect before correct answers, keyboard-onl
 
 | ID | Feature | Build | HTML interaction | PDF | Accessibility | Notes |
 |---|---|---|---|---|---|---|
-| document | Document structure and mathematics | Not run | Not run | Not run | Not run | |
-| macros | Custom macros and local dependencies | Not run | Not run | Not run | Not run | |
-| theorems | Theorem and exposition environments | Not run | Not run | Not run | Not run | |
-| outcomes | Learning outcomes and metadata | Not run | Not run | Not run | Not run | |
-| problem-types | Problem, exercise, question and exploration | Not run | Not run | Not run | Not run | |
-| answers | Answer placement and equivalence | Not run | Not run | Not run | Not run | |
-| answer-formats | Answer formats and tolerance | Not run | Not run | Not run | Not run | |
-| answer-math | Answers in mathematical structures | Not run | Not run | Not run | Not run | |
-| multiple-choice | Multiple choice | Not run | Not run | Not run | Not run | |
-| select-all | Select all | Not run | Not run | Not run | Not run | |
-| word-choice | Inline word choice | Not run | Not run | Not run | Not run | |
-| free-response | Free response | Not run | Not run | Not run | Not run | |
-| nested | Nested problems and sequencing | Not run | Not run | Not run | Not run | |
-| feedback | Hints, feedback and solutions | Not run | Not run | Not run | Not run | |
-| foldables | Foldables, accordions and expandables | Not run | Not run | Not run | Not run | |
-| dialogue-code | Dialogue, code and verbatim | Not run | Not run | Not run | Not run | |
-| graphics | Images, TikZ and alternate text | Not run | Not run | Not run | Not run | |
-| plots | PGFPlots, colors and complex graphics | Not run | Not run | Not run | Not run | |
-| links | Links and references | Not run | Not run | Not run | Not run | |
-| visibility | HTML/PDF visibility and instructor notes | Not run | Not run | Not run | Not run | |
-| handout | Handout option | Not run | Not run | Not run | Not run | |
-| numbering | Problem numbering and print options | Not run | Not run | Not run | Not run | |
-| videos | YouTube embedding | Not run | Not run | Not run | Not run | |
-| desmos | Desmos and GeoGebra embedding (probe) | Not run | Not run | Not run | Not run | |
-| graph | Legacy graph macro (probe) | Not run | Not run | Not run | Not run | |
-| javascript | JavaScript and inline JS (probe) | Not run | Not run | Not run | Not run | |
-| ungraded | Ungraded interaction (probe) | Not run | Not run | Not run | Not run | |
-| answer-options | Legacy answer options and IDs (probe) | Not run | Not run | Not run | Not run | |
-| validator | Custom answer validation (probe) | Not run | Not run | Not run | Not run | |
-| sage-runtime | SageCell and Sage output (probe) | Not run | Not run | Not run | Not run | |
-| sage-build | SageTeX compilation (probe) | Not run | Not run | Not run | Not run | |
-| all-packages | All standard packages loaded together (probe) | Not run | Not run | Not run | Not run | |
-| print-switches | Suppressed metadata and instructor options (probe) | Not run | Not run | Not run | Not run | |
-| external-widgets | Other legacy external widget macros (probe) | Not run | Not run | Not run | Not run | |
-| custom-env | Author-created problem environment (probe) | Not run | Not run | Not run | Not run | |
-| layout-controls | Leash, suppression and custom counter | Not run | Not run | Not run | Not run | |
-| print-answer-formats | Custom print answer formatting | Not run | Not run | Not run | Not run | |
-| hide-env | Author-controlled environment hiding (probe) | Not run | Not run | Not run | Not run | |
-| choice-values | Choice IDs and values (probe) | Not run | Not run | Not run | Not run | |
-| widget-script | Author-supplied JavaScript widget (probe) | Not run | Not run | Not run | Not run | |
-| xourse-options | Xourse practice, graded wrappers and options (probe) | Not run | Not run | Not run | Not run | |
+| document | Document structure and mathematics | PASS | Not run | Not run | Not run |  |
+| macros | Custom macros and local dependencies | PASS | Not run | Not run | Not run |  |
+| theorems | Theorem and exposition environments | PASS | Not run | Not run | Not run |  |
+| outcomes | Learning outcomes and metadata | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| problem-types | Problem, exercise, question and exploration | PASS | Not run | Not run | Not run |  |
+| answers | Answer placement and equivalence | PASS | Partial | Not run | Not run | Inline and multiple blanks worked; equivalent expression accepted. Display-style answer showed a red literal \\answer and no input. |
+| answer-formats | Answer formats and tolerance | PASS | Not run | Not run | Not run |  |
+| answer-math | Answers in mathematical structures | REVIEW | Fail / investigate | Not run | Not run | Display-math answer failure reported; do not infer individual aligned/matrix/fraction/exponent cases passed. |
+| multiple-choice | Multiple choice | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| select-all | Select all | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| word-choice | Inline word choice | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| free-response | Free response | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| nested | Nested problems and sequencing | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| feedback | Hints, feedback and solutions | PASS | Reported pass | Not run | Not run | User reports shortlist check worked; detailed interaction subcases not individually recorded. |
+| foldables | Foldables, accordions and expandables | PASS | Not run | Not run | Not run |  |
+| dialogue-code | Dialogue, code and verbatim | PASS | Not run | Not run | Not run |  |
+| graphics | Images, TikZ and alternate text | PASS | Visual pass | Not run | Not run | Screenshot shows labeled axes, blue line, gradient image and Show Alt Text control. Alt-text content/keyboard and PDF not verified. |
+| plots | PGFPlots, colors and complex graphics | PASS | Not run | Not run | Not run |  |
+| links | Links and references | PASS | Not run | Not run | Not run |  |
+| visibility | HTML/PDF visibility and instructor notes | PASS | Not run | Not run | Not run |  |
+| handout | Handout option | PASS | Not run | Not run | Not run |  |
+| numbering | Problem numbering and print options | PASS | Not run | Not run | Not run |  |
+| videos | YouTube embedding | PASS | Not run | Not run | Not run |  |
+| desmos | Desmos and GeoGebra embedding (probe) | PASS | Not run | Not run | Not run |  |
+| graph | Legacy graph macro (probe) | REVIEW | Not run | Not run | Not run | Build REVIEW; investigate diagnostic/marker output. |
+| javascript | JavaScript and inline JS (probe) | PASS | Not run | Not run | Not run |  |
+| ungraded | Ungraded interaction (probe) | PASS | Not run | Not run | Not run |  |
+| answer-options | Legacy answer options and IDs (probe) | PASS | Not run | Not run | Not run |  |
+| validator | Custom answer validation (probe) | PASS | Not run | Not run | Not run |  |
+| sage-runtime | SageCell and Sage output (probe) | PASS | Fail | Not run | Not run | Test content blank; neither executable cell nor automatic output visible. |
+| sage-build | SageTeX compilation (probe) | PASS | Fail | Not run | Not run | Rendered red literal \\sage with fixtureValue instead of evaluated 42. |
+| all-packages | All standard packages loaded together (probe) | PASS | Not run | Not run | Not run |  |
+| print-switches | Suppressed metadata and instructor options (probe) | PASS | Not run | Not run | Not run |  |
+| external-widgets | Other legacy external widget macros (probe) | PASS | Not run | Not run | Not run |  |
+| custom-env | Author-created problem environment (probe) | PASS | Not run | Not run | Not run |  |
+| layout-controls | Leash, suppression and custom counter | PASS | Not run | Not run | Not run |  |
+| print-answer-formats | Custom print answer formatting | PASS | Not run | Not run | Not run |  |
+| hide-env | Author-controlled environment hiding (probe) | PASS | Not run | Not run | Not run |  |
+| choice-values | Choice IDs and values (probe) | PASS | Not run | Not run | Not run |  |
+| widget-script | Author-supplied JavaScript widget (probe) | PASS | Not run | Not run | Not run |  |
+| xourse-options | Xourse practice, graded wrappers and options (probe) | PASS | Not run | Not run | Not run |  |
+
+## Initial baseline — 2026-12-03
+
+Codespaces local-components run: 39 BUILD PASS, 2 REVIEW (`answer-math`, `graph`), 0 BUILD FAIL. Browser checks recorded above from user reports/screenshots; this is not a full browser or accessibility regression run. The Sage build fixture's compile/marker pass is not evidence of actual evaluation (the expected value also occurs in its explanatory text). Investigate both answer extraction in display math and the Sage build/runtime integration; preserve the passing inline/equivalent-answer behavior. Graph review has not yet been diagnosed. No Modulus or production server testing performed.
 
 ## Remaining coverage
 

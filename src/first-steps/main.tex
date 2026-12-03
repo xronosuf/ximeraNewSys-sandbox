@@ -1,0 +1,150 @@
+\documentclass{ximera}
+\input{../preamble.tex}
+
+\title{First Steps}
+
+\begin{document}
+\begin{abstract}
+One example of each basic kind of interactive question.
+\end{abstract}
+\maketitle
+
+This page shows the building blocks. Copy any of them into your own activity.
+
+Text can be \textbf{bold}, \emph{emphasised} or \underline{underlined}, and
+underlining works in a formula too: $\underline{x+y}$.
+
+\begin{problem}
+An answer box inside a sentence: $2+2=\answer{4}$.
+\end{problem}
+
+\begin{problem}
+An answer box in displayed math:
+\[
+\frac{1}{2}+\frac{1}{3}=\answer{\frac{5}{6}}.
+\]
+\end{problem}
+
+\begin{problem}
+A multiple choice question. Which of these numbers is prime?
+
+\begin{multipleChoice}
+\choice{$21$}
+\choice[correct]{$23$}
+\choice{$27$}
+\end{multipleChoice}
+\end{problem}
+
+\begin{problem}
+A question with more than one correct answer. Which of these numbers are
+prime? Select all that apply.
+
+\begin{selectAll}
+\choice[correct]{$2$}
+\choice{$9$}
+\choice[correct]{$13$}
+\choice{$15$}
+\end{selectAll}
+\end{problem}
+
+\begin{problem}
+A choice inside a sentence. The capital of Ohio is
+\wordChoice{\choice{Cleveland}\choice[correct]{Columbus}\choice{Cincinnati}}.
+\end{problem}
+
+\begin{problem}
+A question with a hint. The set of real numbers is written $\RR$. How many
+real solutions does $x^2=9$ have?
+
+\begin{hint}
+Remember that a negative number squared is positive.
+\end{hint}
+
+\[
+\text{Number of solutions}=\answer{2}.
+\]
+\end{problem}
+
+\begin{problem}
+An answer box in a numbered equation:
+\begin{equation}
+3\cdot 4=\answer{12}
+\end{equation}
+\end{problem}
+
+\begin{problem}
+Answer boxes in aligned equations:
+\begin{align*}
+x+1&=5 \\
+x&=\answer{4} \\
+2x&=\answer{8}
+\end{align*}
+\end{problem}
+
+\begin{problem}
+An embedded Desmos graph, from the linear algebra textbook. Find a polynomial
+function of an appropriate degree that passes through the points
+\[
+(-3,0),\quad (2,-2),\quad (-1,1).
+\]
+\[
+f(x)=\answer{-0.3x^2-0.7x+0.6}
+\]
+Plot the graph of $f$ in the Desmos window below.
+
+%% Not inside onlineOnly: that would leave the graph out of the PDF.
+%% On its own, \desmos gives the graph on the web page and a link in the PDF.
+\begin{center}
+\desmos{aba3troiar}{950}{650}
+\end{center}
+\end{problem}
+
+\section{Folding and expanding}
+
+A \texttt{foldable} starts open and can be folded away, except for the part
+inside \verb|\unfoldable|, which always stays in view.
+
+\begin{foldable}
+\unfoldable{The Pythagorean theorem relates the sides of a right triangle.}
+If the legs have lengths $a$ and $b$ and the hypotenuse has length $c$, then
+$a^2+b^2=c^2$. For example, $3^2+4^2=5^2$.
+\end{foldable}
+
+An \texttt{expandable} starts closed, under a heading that opens it. Its two
+arguments are a class name for styling and the heading.
+
+\begin{expandable}{xmexpandable}{A worked example}
+To solve $2x+1=7$, subtract $1$ from both sides to get $2x=6$, then divide
+by $2$: $x=\answer{3}$.
+\end{expandable}
+
+An \texttt{accordion} is a list of such headings.
+
+\begin{accordion}
+\begin{accordion-item}[First step]
+Subtract $1$ from both sides.
+\end{accordion-item}
+\begin{accordion-item}[Second step]
+Divide both sides by $2$.
+\end{accordion-item}
+\end{accordion}
+
+\subsection{Theorems and footnotes}
+
+The name of a theorem is a heading, and so is the heading of an expandable
+inside it, one level further down.
+
+\begin{theorem}[Pythagoras]
+In a right triangle with legs $a$ and $b$ and hypotenuse $c$, we have
+$a^2+b^2=c^2$.
+
+\begin{expandable}{xmexpandable}{Why this is true}
+Four copies of the triangle fit in a square of side $a+b$, leaving a square
+of side $c$.
+\end{expandable}
+\end{theorem}
+
+A footnote\footnote{The note appears next to its marker when the marker is
+pressed.} is a button that shows and hides its note.
+
+\end{document}

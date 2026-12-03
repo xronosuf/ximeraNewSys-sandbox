@@ -1,0 +1,29 @@
+\documentclass{ximera}
+
+\title{Document structure and mathematics}
+\begin{document}
+\begin{abstract}
+Regression fixture document. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check heading hierarchy, nested lists, semantics of emphasis, readable mathematics, equation alignment, table structure, footnote and working internal reference.
+\section*{Test content}
+\section{Numbered section}\label{sec:first}
+\subsection{Subsection}
+\subsubsection*{Unnumbered subsubsection}
+\paragraph{Paragraph heading} Paragraph text.
+\textbf{Bold}, \emph{emphasis}, \texttt{monospace}, \underline{underline}.
+\begin{itemize}\item Alpha\item Beta\begin{enumerate}\item Nested item\end{enumerate}\end{itemize}
+\begin{description}\item[Term] Description.\end{description}
+A footnote\footnote{Footnote marker.} and reference to Section~\ref{sec:first}.
+\[
+ \frac{x^2-1}{x-1}=x+1,\quad x\ne1,\qquad \sqrt{2},\quad \int_0^1 x\,dx.
+\]
+\begin{align} 2x+1&=5\\ x&=2\end{align}
+\[
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\]
+\begin{tabular}{lrr}\hline Item&Count&Total\\\hline A&2&4\\B&3&9\\\hline\end{tabular}
+
+\end{document}

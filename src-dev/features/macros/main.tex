@@ -1,0 +1,22 @@
+\documentclass{ximera}
+\usepackage{fixture-local}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\sq}[1]{#1^2}
+\DeclareMathOperator{\rank}{rank}
+\input{shared}
+\title{Custom macros and local dependencies}
+\begin{document}
+\begin{abstract}
+Regression fixture macros. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check that both local dependency markers appear and MathJax expands all authored macros. Inspect minipage layout on wide and narrow screens.
+\section*{Test content}
+The local package prints \localfixture. The input file prints \sharedfixture.
+Inline $\RR$, $\sq{x}$ and $\rank(A)$.
+\[\sq{(x+1)}=x^2+2x+1\]
+\begin{minipage}{0.45\textwidth}Left content.\end{minipage}
+\begin{minipage}{0.45\textwidth}Right content.\end{minipage}
+
+\end{document}

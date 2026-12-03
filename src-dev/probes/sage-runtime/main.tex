@@ -1,0 +1,19 @@
+\documentclass{ximera}
+
+\title{SageCell and Sage output}
+\begin{document}
+\begin{abstract}
+Regression fixture sage-runtime. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Expected eventual behavior: executable SageCell returns 5, automatic Sage output returns 42. Check emitted script tags and actual initialization separately. No server assumed.
+\section*{Test content}
+\begin{sageCell}
+print(2+3)
+\end{sageCell}
+\begin{sageOutput}
+print(6*7)
+\end{sageOutput}
+
+\end{document}

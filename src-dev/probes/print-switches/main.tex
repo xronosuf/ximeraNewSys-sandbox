@@ -1,0 +1,22 @@
+\documentclass[noauthor,nooutcomes,instructornotes,hints,wordchoicegiven]{ximera}
+\usepackage{ximera-answer}
+\usepackage{ximera-hint}
+\usepackage{ximera-word-choice}
+\author{HIDDENAUTHOR}
+\outcome{HIDDENOUTCOME}
+\title{Suppressed metadata and instructor options}
+\begin{document}
+\begin{abstract}
+Regression fixture print-switches. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Compare HTML and PDF with options; author and outcomes should be suppressed where specified, instructor content and hints visible, given word choice shows right in print. Record deviations.
+\section*{Test content}
+\displayOutcomes
+\begin{instructorIntro}INTROVISIBLE\end{instructorIntro}
+\begin{instructorNotes}NOTESVISIBLE\end{instructorNotes}
+\begin{hint}HINTVISIBLE\end{hint}
+\wordChoice{\choice{wrong}\choice[correct]{right}}
+
+\end{document}

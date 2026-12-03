@@ -1,0 +1,23 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\usepackage{ximera-hint}
+\title{HTML/PDF visibility and instructor notes}
+\begin{document}
+\begin{abstract}
+Regression fixture visibility. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Compare HTML and ordinary PDF: HTML markers should not appear in PDF, PDF markers should not appear in HTML. Check default instructor note visibility and prompt semantics.
+\section*{Test content}
+Common marker COMMONMARKER.
+\begin{onlyHtml}HTMLENVONLY\end{onlyHtml}
+\begin{onlyPdf}PDFENVONLY\end{onlyPdf}
+\htmlOnly{HTMLMACROONLY}\pdfOnly{PDFMACROONLY}
+\ifonlineTF{ONLINEBRANCH}{PRINTBRANCH}
+\begin{onlineOnly}ONLINEENVONLY\end{onlineOnly}
+\begin{prompt}PROMPTMARKER\end{prompt}
+\begin{instructorIntro}INTRODUCTORMARKER\end{instructorIntro}
+\begin{instructorNotes}INSTRUCTORNOTESMARKER\end{instructorNotes}
+
+\end{document}

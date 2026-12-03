@@ -1,0 +1,29 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\usepackage{ximera-choice}
+\usepackage{ximera-proof}
+\usepackage{ximera-dialogue}
+\usepackage{ximera-foldable}
+\usepackage{ximera-free-response}
+\usepackage{ximera-hint}
+\usepackage{ximera-multiple-choice}
+\usepackage{ximera-select-all}
+\usepackage{ximera-verbatim}
+\usepackage{ximera-video}
+\usepackage{ximera-word-choice}
+\usepackage{ximera-xkcd}
+\title{All standard packages loaded together}
+\begin{document}
+\begin{abstract}
+Regression fixture all-packages. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check that all standard TeX-bearing components coexist, answer and choice work and no duplicate macro definitions occur. Chrome is automatically bundled and has no LaTeX style. This tests simultaneous explicit loading, not future default autoload.
+\section*{Test content}
+\begin{problem}$2+2=\answer{4}$.
+\begin{multipleChoice}\choice[correct]{4}\choice{5}\end{multipleChoice}
+\begin{hint}Add two to two.\end{hint}
+\end{problem}
+
+\end{document}

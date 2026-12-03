@@ -1,0 +1,17 @@
+\documentclass{ximera}
+
+\title{SageTeX compilation}
+\begin{document}
+\begin{abstract}
+Regression fixture sage-build. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Expected eventual build result is 42 without unresolved SageTeX references. This may fail if SageTeX or Sage is not installed or the build does not execute Sage. Record output; do not treat compile exit alone as success.
+\section*{Test content}
+\begin{sagesilent}
+fixtureValue = 6*7
+\end{sagesilent}
+The result is $\sage{fixtureValue}$.
+
+\end{document}

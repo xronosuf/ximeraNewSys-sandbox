@@ -1,0 +1,18 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\title{Answer formats and tolerance}
+\begin{document}
+\begin{abstract}
+Regression fixture answer-formats. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Integer: reject 4.0, accept 4. Float: accept 1.25. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Check HTML format and tolerance attributes.
+\section*{Test content}
+\begin{problem}Integer: $\answer[format=integer]{4}$.\end{problem}
+\begin{problem}Float: $\answer[format=float]{1.25}$.\end{problem}
+\begin{problem}String: $\answer[format=string]{yes}$.\end{problem}
+\begin{problem}Tolerance: $\answer[format=float,tolerance=0.01]{2}$.\end{problem}
+\begin{problem}Expression tolerance: $\answer[tolerance=0.01]{\sqrt{2}}$.\end{problem}
+
+\end{document}

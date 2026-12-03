@@ -1,0 +1,17 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\title{Legacy answer options and IDs}
+\begin{document}
+\begin{abstract}
+Regression fixture answer-options. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Inspect generated controls and IDs, compare expected legacy behaviors against actual. Given should not demand a response; no-input and show-answer should honor their options. Check whether author ID is retained.
+\section*{Test content}
+\begin{problem}Given: $\answer[given]{4}$.\end{problem}
+\begin{problem}No input: $\answer[onlinenoinput=true]{5}$.\end{problem}
+\begin{problem}Show answer: $\answer[onlineshowanswerbutton=true]{6}$.\end{problem}
+\begin{problem}Named ID: $\answer[id=fixtureAnswer]{7}$.\end{problem}
+
+\end{document}

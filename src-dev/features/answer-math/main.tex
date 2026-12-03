@@ -1,0 +1,24 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\title{Answers in mathematical structures}
+\begin{document}
+\begin{abstract}
+Regression fixture answer-math. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Expect eight usable blanks: 2,3; 1,2,3,4; 1,2. Look for raw answer commands, clipping, overlap, incorrect sizing and keyboard focus problems. This specifically exercises display-math extraction.
+\section*{Test content}
+\begin{problem}
+\begin{align} x&=\answer{2}\\ y&=\answer{3}\end{align}
+\end{problem}
+\begin{problem}
+\[
+\begin{pmatrix}\answer{1}&\answer{2}\\\answer{3}&\answer{4}\end{pmatrix}
+\]
+\end{problem}
+\begin{problem}
+\[\frac{\answer{1}}{2}=\frac12,\qquad x^{\answer{2}}=x^2.\]
+\end{problem}
+
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass{ximera}
+\usepackage{ximera-xkcd}
+\title{Other legacy external widget macros}
+\begin{document}
+\begin{abstract}
+Regression fixture external-widgets. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check URL generation and iframe markup for placeholder IDs (not playback). Check xkcd renders or links to the requested comic. Network failures separate from component failures.
+\section*{Test content}
+\doenet{fixture-placeholder}{600}{400}
+\googleSheet{fixture-placeholder}{600}{400}{}{}
+\xkcd{353}
+
+\end{document}

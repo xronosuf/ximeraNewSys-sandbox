@@ -1,0 +1,24 @@
+\documentclass{ximera}
+\usepackage{ximera-dialogue}
+\usepackage{ximera-verbatim}
+\title{Dialogue, code and verbatim}
+\begin{document}
+\begin{abstract}
+Regression fixture dialogue-code. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Dialogue labels should appear. Code is displayed literally (not executed), with special characters intact. Check line numbers, indentation and horizontal overflow.
+\section*{Test content}
+\begin{dialogue}\item[Student] Why?\item[Instructor] Because.\end{dialogue}
+\begin{code}
+a < b && b > 0
+\end{code}
+\begin{python}
+print("PYTHONMARKER")
+\end{python}
+\begin{javascriptCode}
+const a = "<tag>";
+\end{javascriptCode}
+
+\end{document}

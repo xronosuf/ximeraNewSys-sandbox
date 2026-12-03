@@ -1,0 +1,21 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\title{Nested problems and sequencing}
+\begin{document}
+\begin{abstract}
+Regression fixture nested. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Record initial availability and whether children unlock as intended; try parent 3, child A 5, grandchild 7, child B 9, independent 11. Check progress never reports full completion prematurely and all become complete at the end.
+\section*{Test content}
+\begin{problem}
+Parent: $1+2=\answer{3}$.
+\begin{problem}Child A: $2+3=\answer{5}$.
+\begin{problem}Grandchild: $3+4=\answer{7}$.\end{problem}
+\end{problem}
+\begin{problem}Child B: $4+5=\answer{9}$.\end{problem}
+\end{problem}
+\begin{problem}Independent: $5+6=\answer{11}$.\end{problem}
+
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass{ximera}
+\usepackage{graphicx}
+\title{Images, TikZ and alternate text}
+\begin{document}
+\begin{abstract}
+Regression fixture graphics. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Both images should render without broken links in standalone and xourse copies. Inspect alt text, SVG text, image size and math labels. Verify keyboard/screen reader exposure rather than assuming alt markup is sufficient.
+\section*{Test content}
+\begin{image}
+\begin{tikzpicture}
+\draw[->] (-1,0)--(3,0) node[right] {$x$};
+\draw[->] (0,-1)--(0,3) node[above] {$y$};
+\draw[blue,thick] (0,0)--(2,2);
+\end{tikzpicture}
+\xmalt{A blue line from the origin to the point two comma two.}
+\end{image}
+\begin{image}
+\includegraphics[width=0.35\textwidth]{sample.png}
+\alt{Sample graphic using legacy alternate text.}
+\end{image}
+
+\end{document}

@@ -29,3 +29,9 @@ dist/
 *.xbb
 *.fdb_latexmk
 .DS_Store
+
+# Generated fixture outputs (only under our dedicated source root)
+/src-dev/**/*.html
+/src-dev/**/*.pdf
+/src-dev/**/*.ids
+/.feature-results/

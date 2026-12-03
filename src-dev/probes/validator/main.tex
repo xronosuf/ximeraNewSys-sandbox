@@ -1,0 +1,20 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\title{Custom answer validation}
+\begin{document}
+\begin{abstract}
+Regression fixture validator. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Exploratory legacy syntax probe: inspect output and test 5 versus 3. The validator body here is a permissive placeholder, not a production oddness checker. Record if ignored or fails compilation; verify exact legacy API before designing full validation fixtures.
+\section*{Test content}
+\begin{problem}
+This legacy validator is intended to accept an odd integer rather than only 3:
+$\answer[validator=fixtureOdd,id=fixtureValue]{3}$.
+\begin{validator}[fixtureOdd]
+return true;
+\end{validator}
+\end{problem}
+
+\end{document}

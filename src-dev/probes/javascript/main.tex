@@ -1,0 +1,17 @@
+\documentclass{ximera}
+
+\title{JavaScript and inline JS}
+\begin{document}
+\begin{abstract}
+Regression fixture javascript. Exploratory probe; not assumed to work.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check whether inline JS renders 42 and document.body.dataset.fixtureExecuted equals yes in the console. This is benign local code; no network or data submission.
+\section*{Test content}
+Inline result should be 42: \js{6*7}.
+\begin{javascript}
+document.body.dataset.fixtureExecuted = "yes";
+\end{javascript}
+
+\end{document}

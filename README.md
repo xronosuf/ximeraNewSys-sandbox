@@ -41,3 +41,7 @@ npm run test:components
 ```
 
 This uses workspace scripts where present; failures in existing tests need investigation. Tests do not prove complete Ximera feature behavior or LMS integration.
+
+## Feature regression suite
+
+See [FEATURE-TESTING.md](FEATURE-TESTING.md). The normal build now includes `feature-course.html`; isolated builds and their results index use `npm run test:features` and `npm run serve:features` (port 8001). Exploratory probes are excluded from the normal build.

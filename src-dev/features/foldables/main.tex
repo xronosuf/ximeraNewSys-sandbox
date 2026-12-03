@@ -1,0 +1,22 @@
+\documentclass{ximera}
+\usepackage{ximera-foldable}
+\title{Foldables, accordions and expandables}
+\begin{document}
+\begin{abstract}
+Regression fixture foldables. Candidate for standard author-facing functionality.
+\end{abstract}
+\maketitle
+\section*{Test instructions}
+Toggle every panel with pointer and keyboard. Check initial visibility, expanded state, focus order, label and whether accordion siblings close as expected.
+\section*{Test content}
+\begin{foldable}
+\unfoldable{Always-visible label.}
+Folded content marker.
+\end{foldable}
+\begin{accordion}
+\begin{accordion-item}[First panel] First content marker.\end{accordion-item}
+\begin{accordion-item}[Second panel] Second content marker.\end{accordion-item}
+\end{accordion}
+\begin{expandable}{example}{Expandable label} Expandable content marker.\end{expandable}
+
+\end{document}

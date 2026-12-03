@@ -1,0 +1,404 @@
+[
+  {
+    "id": "document",
+    "title": "Document structure and mathematics",
+    "group": "Foundations",
+    "path": "features/document/main",
+    "probe": false,
+    "expected": "Check heading hierarchy, nested lists, semantics of emphasis, readable mathematics, equation alignment, table structure, footnote and working internal reference.",
+    "markers": [
+      "Numbered section",
+      "Footnote marker",
+      "mathjax"
+    ]
+  },
+  {
+    "id": "macros",
+    "title": "Custom macros and local dependencies",
+    "group": "Foundations",
+    "path": "features/macros/main",
+    "probe": false,
+    "expected": "Check that both local dependency markers appear and MathJax expands all authored macros. Inspect minipage layout on wide and narrow screens.",
+    "markers": [
+      "LOCALPKG",
+      "SHAREDINPUT",
+      "mathjax"
+    ]
+  },
+  {
+    "id": "theorems",
+    "title": "Theorem and exposition environments",
+    "group": "Foundations",
+    "path": "features/theorems/main",
+    "probe": false,
+    "expected": "Check each environment appears, its name and optional title are correct, the styling is distinguishable without color alone, and the proof ends correctly.",
+    "markers": [
+      "Named theorem",
+      "Fixture text for warning",
+      "Direct proof"
+    ]
+  },
+  {
+    "id": "outcomes",
+    "title": "Learning outcomes and metadata",
+    "group": "Foundations",
+    "path": "features/outcomes/main",
+    "probe": false,
+    "expected": "Both outcomes should display exactly once. Inspect HTML metadata as well as visible text; confirm title, author, and abstract are sensible. Compare PDF.",
+    "markers": [
+      "Identify a test marker",
+      "Explain a second test marker"
+    ]
+  },
+  {
+    "id": "problem-types",
+    "title": "Problem, exercise, question and exploration",
+    "group": "Responses",
+    "path": "features/problem-types/main",
+    "probe": false,
+    "expected": "Each environment should have an independent answer. Submit a wrong answer first, then 2, 4, 6, 8 respectively. Check completion after every response.",
+    "markers": [
+      "data-correct-text",
+      "problem-environment"
+    ]
+  },
+  {
+    "id": "answers",
+    "title": "Answer placement and equivalence",
+    "group": "Responses",
+    "path": "features/answers/main",
+    "probe": false,
+    "expected": "Test wrong and correct values; try 0.5 for the fraction and 2(x+1) for the expression. The final problem should not complete until both blanks are correct. Test preview, keyboard submission, lock and reset.",
+    "markers": [
+      "data-correct-text",
+      "mathjax"
+    ]
+  },
+  {
+    "id": "answer-formats",
+    "title": "Answer formats and tolerance",
+    "group": "Responses",
+    "path": "features/answer-formats/main",
+    "probe": false,
+    "expected": "Integer: reject 4.0, accept 4. Float: accept 1.25. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Check HTML format and tolerance attributes.",
+    "markers": [
+      "data-format",
+      "data-tolerance"
+    ]
+  },
+  {
+    "id": "answer-math",
+    "title": "Answers in mathematical structures",
+    "group": "Responses",
+    "path": "features/answer-math/main",
+    "probe": false,
+    "expected": "Expect eight usable blanks: 2,3; 1,2,3,4; 1,2. Look for raw answer commands, clipping, overlap, incorrect sizing and keyboard focus problems. This specifically exercises display-math extraction.",
+    "markers": [
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "multiple-choice",
+    "title": "Multiple choice",
+    "group": "Responses",
+    "path": "features/multiple-choice/main",
+    "probe": false,
+    "expected": "Try an incorrect selection and submit; then select 4 and 2x. Verify one selection per group, feedback, completion, keyboard operation and state after reset.",
+    "markers": [
+      "multipleChoice"
+    ]
+  },
+  {
+    "id": "select-all",
+    "title": "Select all",
+    "group": "Responses",
+    "path": "features/select-all/main",
+    "probe": false,
+    "expected": "One correct selection alone must not earn credit; adding an incorrect selection must not earn credit. Select exactly 2 and 4 and submit. Check deselection and keyboard access.",
+    "markers": [
+      "selectAll"
+    ]
+  },
+  {
+    "id": "word-choice",
+    "title": "Inline word choice",
+    "group": "Responses",
+    "path": "features/word-choice/main",
+    "probe": false,
+    "expected": "Choose incorrect options first, then odd and even respectively. Verify the controls remain independent, fit within the text, and are usable with keyboard only.",
+    "markers": [
+      "wordChoice"
+    ]
+  },
+  {
+    "id": "free-response",
+    "title": "Free response",
+    "group": "Responses",
+    "path": "features/free-response/main",
+    "probe": false,
+    "expected": "Check that a usable text area is available, typing works, submission/completion behavior is appropriate and reset clears the response. Record actual behavior; do not assume mathematical validation.",
+    "markers": [
+      "freeResponse"
+    ]
+  },
+  {
+    "id": "nested",
+    "title": "Nested problems and sequencing",
+    "group": "Interaction",
+    "path": "features/nested/main",
+    "probe": false,
+    "expected": "Record initial availability and whether children unlock as intended; try parent 3, child A 5, grandchild 7, child B 9, independent 11. Check progress never reports full completion prematurely and all become complete at the end.",
+    "markers": [
+      "problem-environment",
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "feedback",
+    "title": "Hints, feedback and solutions",
+    "group": "Interaction",
+    "path": "features/feedback/main",
+    "probe": false,
+    "expected": "Inspect initial hint and feedback visibility. Open hints; submit 6 then 7. Attempt feedback should respond to attempts, correct feedback only to correctness. Record solution visibility and keyboard behavior.",
+    "markers": [
+      "ATTEMPTMARKER",
+      "CORRECTMARKER"
+    ]
+  },
+  {
+    "id": "foldables",
+    "title": "Foldables, accordions and expandables",
+    "group": "Interaction",
+    "path": "features/foldables/main",
+    "probe": false,
+    "expected": "Toggle every panel with pointer and keyboard. Check initial visibility, expanded state, focus order, label and whether accordion siblings close as expected.",
+    "markers": [
+      "Folded content marker",
+      "Second content marker",
+      "Expandable label"
+    ]
+  },
+  {
+    "id": "dialogue-code",
+    "title": "Dialogue, code and verbatim",
+    "group": "Foundations",
+    "path": "features/dialogue-code/main",
+    "probe": false,
+    "expected": "Dialogue labels should appear. Code is displayed literally (not executed), with special characters intact. Check line numbers, indentation and horizontal overflow.",
+    "markers": [
+      "PYTHONMARKER",
+      "Student"
+    ]
+  },
+  {
+    "id": "graphics",
+    "title": "Images, TikZ and alternate text",
+    "group": "Media",
+    "path": "features/graphics/main",
+    "probe": false,
+    "expected": "Both images should render without broken links in standalone and xourse copies. Inspect alt text, SVG text, image size and math labels. Verify keyboard/screen reader exposure rather than assuming alt markup is sufficient.",
+    "markers": [
+      "image-environment"
+    ]
+  },
+  {
+    "id": "plots",
+    "title": "PGFPlots, colors and complex graphics",
+    "group": "Media",
+    "path": "features/plots/main",
+    "probe": false,
+    "expected": "Check axes, plotted parabola, colors and labels in both HTML and PDF. Check the graph fits a narrow viewport and alt description is available.",
+    "markers": [
+      "image-environment"
+    ]
+  },
+  {
+    "id": "links",
+    "title": "Links and references",
+    "group": "Foundations",
+    "path": "features/links/main",
+    "probe": false,
+    "expected": "Check external links and internal reference destinations, link labels, keyboard focus and PDF URL fallbacks.",
+    "markers": [
+      "Example link",
+      "example.com"
+    ]
+  },
+  {
+    "id": "visibility",
+    "title": "HTML/PDF visibility and instructor notes",
+    "group": "Options",
+    "path": "features/visibility/main",
+    "probe": false,
+    "expected": "Compare HTML and ordinary PDF: HTML markers should not appear in PDF, PDF markers should not appear in HTML. Check default instructor note visibility and prompt semantics.",
+    "markers": [
+      "COMMONMARKER",
+      "HTMLENVONLY"
+    ]
+  },
+  {
+    "id": "handout",
+    "title": "Handout option",
+    "group": "Options",
+    "path": "features/handout/main",
+    "probe": false,
+    "expected": "Inspect ordinary PDF with handout option: blanks instead of ordinary solutions, given answer retained, no solution or hint and no marked choice. Compare HTML and log deviations separately.",
+    "markers": [
+      "problem-environment"
+    ]
+  },
+  {
+    "id": "numbering",
+    "title": "Problem numbering and print options",
+    "group": "Options",
+    "path": "features/numbering/main",
+    "probe": false,
+    "expected": "Check visible online problem numbering and print numbering/page breaks. Compare with the default problem-types fixture.",
+    "markers": [
+      "problem-environment"
+    ]
+  },
+  {
+    "id": "videos",
+    "title": "YouTube embedding",
+    "group": "Media",
+    "path": "features/videos/main",
+    "probe": false,
+    "expected": "Check iframe is generated with expected URL, accessible name and keyboard controls; PDF should show a URL. Actual playback depends on network and provider availability.",
+    "markers": [
+      "youtube"
+    ]
+  },
+  {
+    "id": "desmos",
+    "title": "Desmos and GeoGebra embedding",
+    "group": "Media",
+    "path": "probes/desmos/main",
+    "probe": true,
+    "expected": "These IDs are deliberately placeholders, not working resources. Check generated iframe URLs, dimensions, accessible names and PDF fallback only. Replace with known public course resources for live interaction testing.",
+    "markers": [
+      "desmos.com",
+      "geogebra.org"
+    ]
+  },
+  {
+    "id": "graph",
+    "title": "Legacy graph macro",
+    "group": "Media",
+    "path": "probes/graph/main",
+    "probe": true,
+    "expected": "Expected author-facing behavior is a rendered interactive graph. A raw div or formula without graph is incomplete; record whether it is initialized.",
+    "markers": [
+      "class=\"graph\""
+    ]
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript and inline JS",
+    "group": "Interaction",
+    "path": "probes/javascript/main",
+    "probe": true,
+    "expected": "Check whether inline JS renders 42 and document.body.dataset.fixtureExecuted equals yes in the console. This is benign local code; no network or data submission.",
+    "markers": [
+      "inline-javascript"
+    ]
+  },
+  {
+    "id": "ungraded",
+    "title": "Ungraded interaction",
+    "group": "Interaction",
+    "path": "probes/ungraded/main",
+    "probe": true,
+    "expected": "Complete graded response only; intended grade should not depend on survey. Record actual page progress and DOM. Server grades are deferred.",
+    "markers": [
+      "ungraded"
+    ]
+  },
+  {
+    "id": "answer-options",
+    "title": "Legacy answer options and IDs",
+    "group": "Responses",
+    "path": "probes/answer-options/main",
+    "probe": true,
+    "expected": "Inspect generated controls and IDs, compare expected legacy behaviors against actual. Given should not demand a response; no-input and show-answer should honor their options. Check whether author ID is retained.",
+    "markers": [
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "validator",
+    "title": "Custom answer validation",
+    "group": "Responses",
+    "path": "probes/validator/main",
+    "probe": true,
+    "expected": "Exploratory legacy syntax probe: inspect output and test 5 versus 3. The validator body here is a permissive placeholder, not a production oddness checker. Record if ignored or fails compilation; verify exact legacy API before designing full validation fixtures.",
+    "markers": [
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "sage-runtime",
+    "title": "SageCell and Sage output",
+    "group": "Sage",
+    "path": "probes/sage-runtime/main",
+    "probe": true,
+    "expected": "Expected eventual behavior: executable SageCell returns 5, automatic Sage output returns 42. Check emitted script tags and actual initialization separately. No server assumed.",
+    "markers": [
+      "text/x-sage"
+    ]
+  },
+  {
+    "id": "sage-build",
+    "title": "SageTeX compilation",
+    "group": "Sage",
+    "path": "probes/sage-build/main",
+    "probe": true,
+    "expected": "Expected eventual build result is 42 without unresolved SageTeX references. This may fail if SageTeX or Sage is not installed or the build does not execute Sage. Record output; do not treat compile exit alone as success.",
+    "markers": [
+      "42"
+    ]
+  },
+  {
+    "id": "all-packages",
+    "title": "All standard packages loaded together",
+    "group": "Options",
+    "path": "probes/all-packages/main",
+    "probe": true,
+    "expected": "Check that all standard TeX-bearing components coexist, answer and choice work and no duplicate macro definitions occur. Chrome is automatically bundled and has no LaTeX style. This tests simultaneous explicit loading, not future default autoload.",
+    "markers": [
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "print-switches",
+    "title": "Suppressed metadata and instructor options",
+    "group": "Options",
+    "path": "probes/print-switches/main",
+    "probe": true,
+    "expected": "Compare HTML and PDF with options; author and outcomes should be suppressed where specified, instructor content and hints visible, given word choice shows right in print. Record deviations.",
+    "markers": []
+  },
+  {
+    "id": "external-widgets",
+    "title": "Other legacy external widget macros",
+    "group": "Media",
+    "path": "probes/external-widgets/main",
+    "probe": true,
+    "expected": "Check URL generation and iframe markup for placeholder IDs (not playback). Check xkcd renders or links to the requested comic. Network failures separate from component failures.",
+    "markers": [
+      "doenet.org",
+      "docs.google.com"
+    ]
+  },
+  {
+    "id": "custom-env",
+    "title": "Author-created problem environment",
+    "group": "Interaction",
+    "path": "probes/custom-env/main",
+    "probe": true,
+    "expected": "Expect custom environment to render and award credit like a problem. Compare generated markup and progress; custom environment may require HTML configuration.",
+    "markers": [
+      "data-correct-text"
+    ]
+  }
+]

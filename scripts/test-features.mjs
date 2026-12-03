@@ -43,7 +43,12 @@ for(const c of selected) {
   const htmlFile=join(out,c.path+'.html');
   const html=existsSync(htmlFile)?readFileSync(htmlFile,'utf8'):'';
   const missing=c.markers.filter(m=>!html.includes(m));
-  const texErrors=log.split('\n').filter(l=>/^! |LaTeX Error:|Undefined control sequence|Emergency stop/.test(l)).length;
+  // Count actual generated attributes, not a value mentioned in instructions.
+  for (const [attribute, expected] of Object.entries(c.attributeCounts ?? {})) {
+    const actual = html.split(attribute + '=').length - 1;
+    if (actual !== expected) missing.push(attribute + ': expected ' + expected + ', found ' + actual);
+  }
+  const texErrors=log.split('\n').filter(l=>/^! |LaTeX Error:|Undefined control sequence|Emergency stop|TeX process exited/.test(l)).length;
   const sourcePdf=join('src-dev',c.path+'.pdf');
   const pdf=existsSync(sourcePdf);
   if (pdf && existsSync(out)) copyFileSync(sourcePdf,join(out,'fixture.pdf'));

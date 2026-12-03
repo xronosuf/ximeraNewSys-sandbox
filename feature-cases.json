@@ -72,7 +72,10 @@
     "markers": [
       "data-correct-text",
       "mathjax"
-    ]
+    ],
+    "attributeCounts": {
+      "data-correct-text": 5
+    }
   },
   {
     "id": "answer-formats",
@@ -95,7 +98,10 @@
     "expected": "Expect eight usable blanks: 2,3; 1,2,3,4; 1,2. Look for raw answer commands, clipping, overlap, incorrect sizing and keyboard focus problems. This specifically exercises display-math extraction.",
     "markers": [
       "data-correct-text"
-    ]
+    ],
+    "attributeCounts": {
+      "data-correct-text": 8
+    }
   },
   {
     "id": "multiple-choice",
@@ -278,7 +284,10 @@
     "expected": "These IDs are deliberately placeholders, not working resources. Check generated iframe URLs, dimensions, accessible names and PDF fallback only. Replace with known public course resources for live interaction testing.",
     "markers": [
       "desmos.com",
-      "geogebra.org"
+      "geogebra.org",
+      "title=\"Desmos graphing calculator\"",
+      "title=\"Desmos 3D graphing calculator\"",
+      "title=\"GeoGebra interactive applet\""
     ]
   },
   {
@@ -387,7 +396,9 @@
     "expected": "Check URL generation and iframe markup for placeholder IDs (not playback). Check xkcd renders or links to the requested comic. Network failures separate from component failures.",
     "markers": [
       "doenet.org",
-      "docs.google.com"
+      "docs.google.com",
+      "title=\"Doenet interactive activity\"",
+      "title=\"Google Sheets spreadsheet\""
     ]
   },
   {

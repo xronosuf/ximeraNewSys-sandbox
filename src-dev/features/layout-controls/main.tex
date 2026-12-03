@@ -1,0 +1,17 @@
+\documentclass{ximera}
+
+\title{Leash, suppression and custom counter}
+\begin{document}
+\begin{abstract}Regression fixture layout-controls.\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check the leash scrolls instead of overflowing, suppression hides its marker in both formats, and surrounding content remains visible.
+\section*{Test content}
+\begin{leash}{80}
+First line.\par Second line.\par Third line.\par Fourth line.\par Fifth line.\par Sixth line.
+\end{leash}
+Before suppression.
+\begin{suppress}SUPPRESSEDMARKER\end{suppress}
+After suppression.
+
+\end{document}

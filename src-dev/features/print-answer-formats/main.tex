@@ -1,0 +1,15 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\let\defaultAnswerFormat\answerFormatBoxed
+\let\givenAnswerFormat\answerFormatPlain
+\title{Custom print answer formatting}
+\begin{document}
+\begin{abstract}Regression fixture print-answer-formats.\end{abstract}
+\maketitle
+\section*{Test instructions}
+PDF ordinary answer should be boxed and given answer plain. Check HTML remains interactive where appropriate.
+\section*{Test content}
+\begin{problem}Ordinary $2+2=\answer{4}$.
+Given $3+3=\answer[given]{6}$.
+\end{problem}
+\end{document}

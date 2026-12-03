@@ -1,13 +1,13 @@
 # Ximera feature regression suite
 
-Initial source-driven inventory; not a guarantee of legacy feature parity. 23 standard candidate activities in feature-course.tex, 12 exploratory probes excluded from ordinary builds. This is intentionally stock components, not Jeff's accessibility overlays. No production student data, Canvas or Modulus required.
+Initial inventory compared with the classic XimeraProject/ximeraLatex master source (52cf7ceef6093c9d442d0084f8f2e29da7796db9) and current components; not a guarantee of legacy feature parity. 25 standard candidate activities in feature-course.tex, 16 exploratory probes excluded from ordinary builds. This is intentionally stock components, not Jeff's accessibility overlays. No production student data, Canvas or Modulus required.
 
 ## Run
 
 - `npm run build` builds the normal smoke and feature xourses together. Open `/feature-course.html` on the normal server (8000). If a fixture fails, tex4npm may abort before materializing the xourse; use isolated mode below.
 - `npm run test:features` compiles each standard fixture in isolation, continuing after failures. `npm run test:features -- --all` includes probes, or use `--probes` or explicit fixture IDs, e.g. `npm run test:features -- answers answer-math`.
 - `npm run serve:features` serves the result index on private port 8001. In Codespaces open port 8001 and the root page. Each independently built page has its own bundle; logs and JSON are under .feature-results (ignored). The matrix may take substantial time; it is synchronous and exits nonzero for failed/review cases. Do not run it simultaneously with the normal build (shared source staging).
-- BUILD PASS means CLI succeeded, artifacts exist, and basic expected markers were present. REVIEW means markers or visible TeX diagnostics require inspection; BUILD FAIL means CLI/artifact failure. None of these statuses means the page behavior has passed. TeX exit handling and log cleanup are known risks. Record browser results separately using the checklist below. Individual probes may intentionally fail or have placeholder external resource IDs.
+- BUILD PASS means CLI succeeded, artifacts exist, source PDF was produced, and basic expected markers were present. REVIEW means markers or visible TeX diagnostics require inspection; BUILD FAIL means CLI/artifact failure. None of these statuses means the page behavior has passed. TeX exit handling and log cleanup are known risks. Record browser results separately using the checklist below. The result index links a copied source PDF when produced. Individual probes may intentionally fail or have placeholder external resource IDs.
 
 ## Manual coverage checklist
 
@@ -50,7 +50,13 @@ Use private forwarded ports. Test incorrect before correct answers, keyboard-onl
 | print-switches | Suppressed metadata and instructor options (probe) | Not run | Not run | Not run | Not run | |
 | external-widgets | Other legacy external widget macros (probe) | Not run | Not run | Not run | Not run | |
 | custom-env | Author-created problem environment (probe) | Not run | Not run | Not run | Not run | |
+| layout-controls | Leash, suppression and custom counter | Not run | Not run | Not run | Not run | |
+| print-answer-formats | Custom print answer formatting | Not run | Not run | Not run | Not run | |
+| hide-env | Author-controlled environment hiding (probe) | Not run | Not run | Not run | Not run | |
+| choice-values | Choice IDs and values (probe) | Not run | Not run | Not run | Not run | |
+| widget-script | Author-supplied JavaScript widget (probe) | Not run | Not run | Not run | Not run | |
+| xourse-options | Xourse practice, graded wrappers and options (probe) | Not run | Not run | Not run | Not run | |
 
 ## Remaining coverage
 
-This initial suite is based on components source, not a complete audit of the classic class or all Xronos course usage. Further coverage: all remaining option combinations (including xourse options, practice/graded wrappers), author-specific preambles, exact custom validator syntax, runtime Sage randomization and persistence, custom widgets/asset handling, advanced macro export, accessibility assistive technology checks, external resource playback using verified IDs, and existing Xronos activities. Add minimal reproducible fixtures as discrepancies are found; keep expected behavior and observed behavior separate. Do not fix upstream source merely to make a marker check pass.
+This initial suite is based on source comparisons, not a complete audit of all classic class option combinations or Xronos-specific course usage. Further coverage: all remaining option combinations (including further xourse options and practice/graded wrapper interactions), author-specific preambles, exact custom validator syntax, runtime Sage randomization and persistence, custom widgets/asset handling, advanced macro export, accessibility assistive technology checks, external resource playback using verified IDs, and existing Xronos activities. Add minimal reproducible fixtures as discrepancies are found; keep expected behavior and observed behavior separate. Do not fix upstream source merely to make a marker check pass.

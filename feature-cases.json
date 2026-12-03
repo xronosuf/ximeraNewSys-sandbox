@@ -331,7 +331,7 @@
     "group": "Responses",
     "path": "probes/validator/main",
     "probe": true,
-    "expected": "Exploratory legacy syntax probe: inspect output and test 5 versus 3. The validator body here is a permissive placeholder, not a production oddness checker. Record if ignored or fails compilation; verify exact legacy API before designing full validation fixtures.",
+    "expected": "Legacy built-in multiAns validator: try the authored list and a permutation, and compare behavior with classic Ximera. Check whether the validator option is retained or ignored. Actual syntax is drawn from the classic multiAns source; confirm intended permutation semantics against the implementation before treating an outcome as a failure.",
     "markers": [
       "data-correct-text"
     ]
@@ -399,6 +399,77 @@
     "expected": "Expect custom environment to render and award credit like a problem. Compare generated markup and progress; custom environment may require HTML configuration.",
     "markers": [
       "data-correct-text"
+    ]
+  },
+  {
+    "id": "layout-controls",
+    "title": "Leash, suppression and custom counter",
+    "group": "Foundations",
+    "path": "features/layout-controls/main",
+    "probe": false,
+    "expected": "Check the leash scrolls instead of overflowing, suppression hides its marker in both formats, and surrounding content remains visible.",
+    "markers": [
+      "After suppression"
+    ]
+  },
+  {
+    "id": "print-answer-formats",
+    "title": "Custom print answer formatting",
+    "group": "Options",
+    "path": "features/print-answer-formats/main",
+    "probe": false,
+    "expected": "PDF ordinary answer should be boxed and given answer plain. Check HTML remains interactive where appropriate.",
+    "markers": [
+      "data-correct-text"
+    ]
+  },
+  {
+    "id": "hide-env",
+    "title": "Author-controlled environment hiding",
+    "group": "Options",
+    "path": "probes/hide-env/main",
+    "probe": true,
+    "expected": "Check whether the example body is hidden and replacement appears in HTML and PDF; compare actual behavior rather than assume the two modes match.",
+    "markers": [
+      "Visible surrounding content"
+    ]
+  },
+  {
+    "id": "choice-values",
+    "title": "Choice IDs and values",
+    "group": "Responses",
+    "path": "probes/choice-values/main",
+    "probe": true,
+    "expected": "Verify correct selection and inspect whether authored choice values and ID survive HTML conversion.",
+    "markers": [
+      "multiple-choice"
+    ]
+  },
+  {
+    "id": "widget-script",
+    "title": "Author-supplied JavaScript widget",
+    "group": "Interaction",
+    "path": "probes/widget-script/main",
+    "probe": true,
+    "expected": "Check generated widget container and script URL, and whether the local script is published in standalone and course-scoped output. Expected marker in browser is LOCALWIDGET.",
+    "markers": [
+      "widget.js"
+    ]
+  },
+  {
+    "id": "xourse-options",
+    "title": "Xourse practice, graded wrappers and options",
+    "group": "Options",
+    "path": "probes/xourse-options/course",
+    "probe": true,
+    "expected": "Inspect the part headings, activity and practice links, graded weight markup, scoped copies and navigation. Compare print no-TOC/no-new-page behavior. No live grade aggregation is expected.",
+    "markers": [
+      "data-weight",
+      "practice"
+    ],
+    "include": [
+      "features/document/main",
+      "features/answers/main"
     ]
   }
 ]

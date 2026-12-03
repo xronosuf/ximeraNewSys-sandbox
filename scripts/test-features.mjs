@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 const cases = JSON.parse(readFileSync('feature-cases.json','utf8'));
@@ -24,7 +24,8 @@ function save() {
   const rows=cases.map(c=>{
     const r=results[c.id];
     const link=r?.html ? '<a href="sites/'+c.id+'/'+c.path+'.html">'+esc(c.title)+'</a>' : esc(c.title);
-    return '<tr><td>'+esc(c.group)+'</td><td>'+link+(c.probe?' (probe)':'')+'</td><td>'+esc(r?.status??'NOT RUN')+'</td><td>'+esc(r?.missing?.join(', ')??'')+'</td><td>'+esc(c.expected)+'</td><td>'+(r?'<a href="logs/'+c.id+'.log">log</a>':'')+'</td></tr>';
+    const pdf=r?.pdf ? ' <a href="sites/'+c.id+'/fixture.pdf">PDF</a>' : '';
+    return '<tr><td>'+esc(c.group)+'</td><td>'+link+pdf+(c.probe?' (probe)':'')+'</td><td>'+esc(r?.status??'NOT RUN')+'</td><td>'+esc(r?.missing?.join(', ')??'')+'</td><td>'+esc(c.expected)+'</td><td>'+(r?'<a href="logs/'+c.id+'.log">log</a>':'')+'</td></tr>';
   }).join('');
   writeFileSync(join(root,'index.html'),'<!doctype html><html lang="en"><meta charset="utf-8"><title>Feature build results</title><style>body{font:16px system-ui;margin:2rem}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.5rem;text-align:left;vertical-align:top}</style><h1>Feature build results</h1><p>Build and marker checks only; browser behavior is NOT automatically verified. Logs may contain TeX errors even when the build exits zero.</p><table><thead><tr><th>Group</th><th>Activity</th><th>Build</th><th>Missing markers</th><th>Manual test</th><th>Log</th></tr></thead><tbody>'+rows+'</tbody></table></html>');
 }
@@ -32,6 +33,8 @@ for(const c of selected) {
   console.log('\n=== '+c.id+' ===');
   const out=join(root,'sites',c.id);
   rmSync(out,{recursive:true,force:true});
+  // Remove only these known generated outputs, never arbitrary author files.
+  for (const suffix of ['.html','.pdf']) rmSync(join('src-dev',c.path+suffix),{force:true});
   const env={...process.env,XM_FEATURE:c.id,TEXINPUTS:(process.env.TEXINPUTS??'')+':'};
   const clean=spawnSync(process.execPath,[cli,'clean'],{env,encoding:'utf8',maxBuffer:32*1024*1024});
   const run=clean.status===0?spawnSync(process.execPath,[cli,'build'],{env,encoding:'utf8',maxBuffer:32*1024*1024}):clean;
@@ -41,9 +44,12 @@ for(const c of selected) {
   const html=existsSync(htmlFile)?readFileSync(htmlFile,'utf8'):'';
   const missing=c.markers.filter(m=>!html.includes(m));
   const texErrors=log.split('\n').filter(l=>/^! |LaTeX Error:|Undefined control sequence|Emergency stop/.test(l)).length;
+  const sourcePdf=join('src-dev',c.path+'.pdf');
+  const pdf=existsSync(sourcePdf);
+  if (pdf && existsSync(out)) copyFileSync(sourcePdf,join(out,'fixture.pdf'));
   const bundles=existsSync(join(out,'ximera.js'))&&existsSync(join(out,'ximera.css'));
-  const status=run.status!==0||!html||!bundles?'BUILD FAIL':missing.length||texErrors?'REVIEW':'BUILD PASS';
-  results[c.id]={status,exit:run.status,html:!!html,bundles,missing,texErrors,checkedAt:new Date().toISOString()};
+  const status=run.status!==0||!html||!bundles?'BUILD FAIL':missing.length||texErrors||!pdf?'REVIEW':'BUILD PASS';
+  results[c.id]={status,exit:run.status,html:!!html,pdf:pdf&&existsSync(out),bundles,missing,texErrors,checkedAt:new Date().toISOString()};
   console.log(status+' — '+missing.length+' missing markers, '+texErrors+' visible TeX diagnostics; '+join(root,'logs',c.id+'.log'));
   save();
 }

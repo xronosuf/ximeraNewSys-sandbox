@@ -8,6 +8,6 @@ export default {
   outDir: selected ? '.feature-results/sites/' + selected.id : 'dist',
   workers: 1,
   exclude: selected
-    ? ['smoke/main.tex', 'smoke-course.tex', 'feature-course.tex', ...cases.filter(c => c !== selected).map(c => c.path + '.tex')]
+    ? ['smoke/main.tex', 'smoke-course.tex', 'feature-course.tex', ...cases.filter(c => c !== selected && !selected.include?.includes(c.path)).map(c => c.path + '.tex')]
     : ['probes/**'],
 };

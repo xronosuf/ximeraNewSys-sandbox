@@ -1,0 +1,13 @@
+\documentclass{ximera}
+\hideEnv[Replacement marker.]{example}
+\title{Author-controlled environment hiding}
+\begin{document}
+\begin{abstract}Regression fixture hide-env.\end{abstract}
+\maketitle
+\section*{Test instructions}
+Check whether the example body is hidden and replacement appears in HTML and PDF; compare actual behavior rather than assume the two modes match.
+\section*{Test content}
+\begin{example}HIDDENEXAMPLEMARKER\end{example}
+Visible surrounding content.
+
+\end{document}

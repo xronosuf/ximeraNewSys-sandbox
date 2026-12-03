@@ -1,0 +1,18 @@
+\documentclass{ximera}
+\usepackage{ximera-answer}
+\usepackage{ximera-multiple-choice}
+\title{Choice IDs and values}
+\begin{document}
+\begin{abstract}Regression fixture choice-values.\end{abstract}
+\maketitle
+\section*{Test instructions}
+Verify correct selection and inspect whether authored choice values and ID survive HTML conversion.
+\section*{Test content}
+\begin{problem}Select the even number.
+\begin{multipleChoice}[id=fixtureChoice]
+\choice[value=odd]{3}
+\choice[correct,value=even]{4}
+\end{multipleChoice}
+\end{problem}
+
+\end{document}

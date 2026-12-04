@@ -57,6 +57,14 @@ for(const c of selected) {
     const images = $('.image-environment');
     const expected = c.id === 'graphics' ? 2 : 1;
     if (images.length !== expected) missing.push('image environments: expected ' + expected + ', found ' + images.length);
+    // These fixtures deliberately contain mathematical axis labels. Merely
+    // rendering their path-only TeX4ht fallback is not a full pass.
+    const mathematicalGraphic = images.first().find('svg').first();
+    if (!mathematicalGraphic.find('text').length)
+      missing.push('mathematical SVG: no inline text labels');
+    if (!/woff2/i.test($.html(mathematicalGraphic) ?? '') ||
+        !/@font-face/i.test($.html(mathematicalGraphic) ?? ''))
+      missing.push('mathematical SVG: no embedded WOFF2 font');
     images.each((i, el) => {
       if (!$(el).find('svg, img[src], object[data]').length)
         missing.push('image environment ' + (i+1) + ': no graphic');

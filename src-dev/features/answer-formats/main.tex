@@ -7,12 +7,15 @@ Regression fixture answer-formats. Candidate for standard author-facing function
 \end{abstract}
 \maketitle
 \section*{Test instructions}
-Integer: reject 4.0, accept 4. Float: accept 1.25. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Check HTML format and tolerance attributes.
+Integer: reject 4.0 and 4e0, accept +4. Float: reject 1.25abc, accept 1.25e0. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Extra float cases: accept 3. for 3, and 0.0015 for a scientific-notation key. Check HTML format and tolerance attributes.
 \section*{Test content}
 \begin{problem}Integer: $\answer[format=integer]{4}$.\end{problem}
 \begin{problem}Float: $\answer[format=float]{1.25}$.\end{problem}
 \begin{problem}String: $\answer[format=string]{yes}$.\end{problem}
 \begin{problem}Tolerance: $\answer[format=float,tolerance=0.01]{2}$.\end{problem}
 \begin{problem}Expression tolerance: $\answer[tolerance=0.01]{\sqrt{2}}$.\end{problem}
+
+\begin{problem}Trailing decimal point: $\answer[format=float]{3}$.\end{problem}
+\begin{problem}Scientific-notation key: $\answer[format=float]{1.5e-3}$.\end{problem}
 
 \end{document}

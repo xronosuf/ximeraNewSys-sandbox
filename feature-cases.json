@@ -83,11 +83,14 @@
     "group": "Responses",
     "path": "features/answer-formats/main",
     "probe": false,
-    "expected": "Integer: reject 4.0, accept 4. Float: accept 1.25. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Check HTML format and tolerance attributes.",
+    "expected": "Integer: reject 4.0 and 4e0, accept +4. Float: reject 1.25abc, accept 1.25e0. String: reject no, accept YES. Tolerance: reject 2.02, accept 2.005. Expression: reject 1.5, accept 1.414. Extra float cases: accept 3. for 3, and 0.0015 for a scientific-notation key. Check HTML format and tolerance attributes.",
     "markers": [
       "data-format",
       "data-tolerance"
-    ]
+    ],
+    "attributeCounts": {
+      "data-correct-text": 7
+    }
   },
   {
     "id": "answer-math",
@@ -95,12 +98,12 @@
     "group": "Responses",
     "path": "features/answer-math/main",
     "probe": false,
-    "expected": "Expect eight usable blanks: 2,3; 1,2,3,4; 1,2. Look for raw answer commands, clipping, overlap, incorrect sizing and keyboard focus problems. This specifically exercises display-math extraction.",
+    "expected": "Expect twelve usable blanks. Original eight: 2,3; 1,2,3,4; 1,2. New cases: cube root of 8 (reject 3^(1/3), accept 2); nth root (reject n^(1/n), accept n^(2/n)); styled fraction (reject 1, accept x/2+1); braced exponent (reject e^(3x), accept e^{2x}). Check preview grouping, raw answer commands, clipping and keyboard focus.",
     "markers": [
       "data-correct-text"
     ],
     "attributeCounts": {
-      "data-correct-text": 8
+      "data-correct-text": 12
     }
   },
   {

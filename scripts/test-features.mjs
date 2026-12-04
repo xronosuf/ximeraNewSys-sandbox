@@ -1,6 +1,10 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+// Resolve the same HTML parser used by the local compiler, even if npm
+// installs it within that workspace rather than hoisting it to the root.
+const { load } = createRequire(new URL('../.local-components/tex4npm/package.json', import.meta.url))('cheerio');
 const cases = JSON.parse(readFileSync('feature-cases.json','utf8'));
 const args = process.argv.slice(2);
 const ids = args.filter(a => !a.startsWith('--'));
@@ -47,6 +51,24 @@ for(const c of selected) {
   for (const [attribute, expected] of Object.entries(c.attributeCounts ?? {})) {
     const actual = html.split(attribute + '=').length - 1;
     if (actual !== expected) missing.push(attribute + ': expected ' + expected + ', found ' + actual);
+  }
+  if (html && ['graphics','plots'].includes(c.id)) {
+    const $ = load(html);
+    const images = $('.image-environment');
+    const expected = c.id === 'graphics' ? 2 : 1;
+    if (images.length !== expected) missing.push('image environments: expected ' + expected + ', found ' + images.length);
+    images.each((i, el) => {
+      if (!$(el).find('svg, img[src], object[data]').length)
+        missing.push('image environment ' + (i+1) + ': no graphic');
+      $(el).find('img[src], object[data]').each((_, asset) => {
+        const src = $(asset).attr('src') ?? $(asset).attr('data');
+        if (!src || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(src)) return;
+        let local;
+        try { local = decodeURIComponent(src.split(/[?#]/,1)[0]); }
+        catch { missing.push('invalid image URL: ' + src); return; }
+        if (!existsSync(resolve(dirname(htmlFile), local))) missing.push('missing image asset: ' + src);
+      });
+    });
   }
   const texErrors=log.split('\n').filter(l=>/^! |LaTeX Error:|Undefined control sequence|Emergency stop|TeX process exited/.test(l)).length;
   const sourcePdf=join('src-dev',c.path+'.pdf');
